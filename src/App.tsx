@@ -96,25 +96,32 @@ export default function App() {
   }, [timeLeft])
 
   return (
-    <div className="flex flex-col items-center justify-center w-screen h-dvh p-4 md:p-8 bg-gray-300">
-      <div className="flex flex-col w-full max-w-2xl p-8 shadow-xl/30 bg-gray-100 rounded-4xl">
-        <h1 className="text-center w-full mt-8 text-2xl font-bold">Pomodoro Timer</h1>
-        <div className="flex flex-wrap w-full gap-1 m-auto mt-4">
-          <Button className="w-36 flex-1 text-1xl p-4 h-12" onClick={() => setPomodoroState(0)}>Focus Timer</Button>
-          <Button className="w-36 flex-1 text-1xl p-4 h-12" onClick={() => setPomodoroState(1)}>Small Break</Button>
-          <Button className="w-36 flex-1 text-1xl p-4 h-12" onClick={() => setPomodoroState(2)}>Long Break</Button>
+    <>
+      <div className="flex flex-col items-center justify-between w-screen h-dvh p-4 md:p-8 bg-gray-300">
+        <header>
+        </header>
+        <div className="flex flex-col w-full max-w-2xl p-8 shadow-xl/30 bg-gray-100 rounded-4xl">
+          <h1 className="text-center w-full mt-8 text-3xl font-bold">Pomodoro Timer</h1>
+          <div className="flex flex-wrap w-full gap-1 m-auto mt-4">
+            <Button className="w-36 flex-1 text-1xl p-4 h-12" onClick={() => setPomodoroState(0)}>Focus Timer</Button>
+            <Button className="w-36 flex-1 text-1xl p-4 h-12" onClick={() => setPomodoroState(1)}>Small Break</Button>
+            <Button className="w-36 flex-1 text-1xl p-4 h-12" onClick={() => setPomodoroState(2)}>Long Break</Button>
+          </div>
+          <ul className="w-full flex gap-4 justify-center items-center my-8">
+            <TimerBlock desc="Hours" value={hours} />
+            <TimerBlock desc="Minutes" value={minutes} />
+            <TimerBlock desc="Seconds" value={seconds} isBreak={pomodoroState !== 0} />
+          </ul>
+          <div className="flex flex-wrap w-full gap-1 m-auto mt-4">
+            <Button disabled={isRunning} className="w-36 flex-1 text-1xl p-4 h-12" onClick={handleStart}>Start</Button>
+            <Button disabled={!isRunning} className="w-36 flex-1 text-1xl p-4 h-12" onClick={handlePause}>Pause</Button>
+            <Button className="w-36 flex-1 text-1xl p-4 h-12" onClick={handleRestart}>Restart</Button>
+          </div>
         </div>
-        <ul className="w-full flex gap-4 justify-center items-center my-8">
-          <TimerBlock desc="Hours" value={hours} />
-          <TimerBlock desc="Minutes" value={minutes} />
-          <TimerBlock desc="Seconds" value={seconds} isBreak={pomodoroState !== 0} />
-        </ul>
-        <div className="flex flex-wrap w-full gap-1 m-auto mt-4">
-          <Button disabled={isRunning} className="w-36 flex-1 text-1xl p-4 h-12" onClick={handleStart}>Start</Button>
-          <Button disabled={!isRunning} className="w-36 flex-1 text-1xl p-4 h-12" onClick={handlePause}>Pause</Button>
-          <Button className="w-36 flex-1 text-1xl p-4 h-12" onClick={handleRestart}>Restart</Button>
-        </div>
+        <footer>
+          <p className="text-center">© {(new Date()).getFullYear()} Allan Santana. All rights reserved.</p>
+        </footer>
       </div>
-    </div>
+    </>
   )
 }
