@@ -1,75 +1,69 @@
-# React + TypeScript + Vite
+# ⏱️ Pomodoro Timer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive Pomodoro timer built with React, TypeScript, and Tailwind CSS. This project helps you stay focused by implementing the standard Pomodoro technique, tracking work intervals and break durations automatically.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **25-Minute Work Sessions**: Core focus time to get things done.
+- **5-Minute Short Breaks**: Quick intervals to rest and recharge.
+- **15-Minute Long Breaks**: Triggered automatically after every 4 completed work sessions.
+- **Manual Navigation**: Quick-toggle tabs at the top to switch modes instantly.
+- **Fully Responsive**: Clean, minimalist UI styled with Tailwind CSS.
+- **Type Safe**: Developed using TypeScript for robust code structure.
+- **Fast Build**: Built on top of Vite for near-instant hot-reloading.
 
-## React Compiler
+## 🕹️ Controls & Navigation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The application features an intuitive layout designed for easy control:
 
-## Expanding the ESLint configuration
+- **Top Navigation Bar:** Tabs that let you manually switch between **Focus Time**, **Short Break**, and **Long Break** at any time.
+- **Bottom Control Bar:** Three dedicated buttons to manage the timer state:
+  - **Start**: Begins counting down.
+  - **Pause**: Halts the countdown temporarily without losing your progress.
+  - **Restart**: Resets the current timer back to its default duration.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Framework:** React 19
+- **Build Tool:** Vite
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 📋 How It Works (The Core Cycle)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. **Work:** 25 minutes.
+2. **Short Break:** 5 minutes.
+3. *Repeat the work and short break cycle 4 times.*
+4. **Long Break:** 15 minutes.
+5. *The cycle resets.*
 
-```
+## ⚙️ Getting Started
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Prerequisites
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Make sure you have [Node.js](https://nodejs.org) installed on your machine.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
 
-```
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/allanmsantana/pomodoro-tailwind-ts.git
+   cd pomodoro-tailwind-ts
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pnpm install
+   ```
+
+3. **Start the development server:**
+   ```bash
+   pnpm run dev
+   ```
+
+4. Open your browser and navigate to `http://localhost:5173`.
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
